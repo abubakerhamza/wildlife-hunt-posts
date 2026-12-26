@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Wildlife Hunt Posts</title>
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:linear-gradient(180deg,#071a10 0%,#0b2417 45%,#071a10 100%);color:#f3ead2;font-family:Georgia,'Times New Roman',serif;padding:16px 12px 40px;min-height:100vh}
+.wrap{max-width:760px;margin:0 auto}
+header{text-align:center;padding:18px 0 8px}
+h1{color:#e8c15a;font-size:30px;letter-spacing:2px;font-weight:bold;text-shadow:0 2px 10px rgba(232,193,90,.25)}
+.pill{display:inline-block;margin-top:12px;background:rgba(232,193,90,.10);border:1px solid #c9a13b;color:#f0d48a;border-radius:999px;padding:5px 16px;font-size:14px}
+.card{background:linear-gradient(180deg,rgba(255,255,255,.055),rgba(255,255,255,.025));border:1px solid rgba(201,161,59,.55);border-radius:14px;padding:14px;margin:16px 0;box-shadow:0 6px 22px rgba(0,0,0,.45)}
+.pid{color:#e8c15a;font-size:13px;letter-spacing:2px;margin-bottom:8px}
+.upbadge{display:inline-block;background:rgba(232,193,90,.12);border:1px solid #c9a13b;color:#f0d48a;font-size:13px;font-weight:600;border-radius:7px;padding:3px 10px;margin-left:8px;letter-spacing:0}
+.headline{font-size:17px;line-height:1.45;margin:10px 0 6px;color:#fdf6df}
+.fbtitle{color:#cdbd8f;font-size:14px;line-height:1.5;margin:6px 0}
+.btns{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+button,.dlbtn{background:rgba(255,255,255,.06);color:#f3ead2;border:1px solid rgba(201,161,59,.7);border-radius:8px;padding:9px 13px;font-size:14px;cursor:pointer;font-family:inherit;text-decoration:none;display:inline-block}
+button:active,.dlbtn:active{opacity:.75}
+.dlbtn{background:linear-gradient(135deg,#c9a13b,#e8c15a);border-color:#e8c15a;color:#14240f;font-weight:700}
+button.armed{background:#b02a37;color:#fff;border-color:#b02a37}
+.caption{display:none;background:rgba(0,0,0,.35);border:1px solid rgba(201,161,59,.45);border-radius:8px;padding:12px;margin-top:10px;white-space:pre-wrap;font-size:15px;line-height:1.6;color:#f3ead2}
+.caption.open{display:block}
+.donebadge{color:#8fd18a;font-size:13px;margin-left:8px}
+h2.sec{color:#e8c15a;font-size:20px;margin:26px 0 4px;letter-spacing:1px}
+footer{text-align:center;color:#a99a6d;font-size:14px;margin-top:34px}
+#toast{position:fixed;left:50%;bottom:26px;transform:translateX(-50%);background:#c9a13b;color:#14240f;font-weight:700;padding:10px 20px;border-radius:999px;font-size:15px;display:none;z-index:9}
+.brand{display:flex;align-items:center;justify-content:center;gap:20px;padding:28px 18px 16px;background:radial-gradient(ellipse 92% 125% at 50% 38%,rgba(232,193,90,.16),rgba(232,193,90,0) 72%);border-radius:26px}
+.babywrap{flex:none;width:136px;height:136px;border-radius:50%;padding:4px;background:linear-gradient(135deg,#14532d 0%,#c9a13b 55%,#e8c15a 100%);box-shadow:0 8px 26px rgba(0,0,0,.5),0 0 0 5px rgba(232,193,90,.18),0 0 40px rgba(232,193,90,.35);display:flex;align-items:center;justify-content:center}
+.babywrap .babyimg{width:100%;height:100%;object-fit:cover;border-radius:50%;border:2px solid #e8c15a;display:block}
+.brandtext{text-align:center}
+.brandname{font-family:'Great Vibes','Segoe Script',cursive;font-size:56px;line-height:1.15;letter-spacing:1px;font-weight:400;color:#e8c15a;background:linear-gradient(100deg,#f0d48a 0%,#e8c15a 45%,#b8860b 100%);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;filter:drop-shadow(0 2px 5px rgba(0,0,0,.5))}
+.brandrule{position:relative;height:14px;width:76%;margin:8px auto 0}
+.brandrule::before{content:'';position:absolute;left:0;right:0;top:50%;height:1px;transform:translateY(-50%);background:linear-gradient(90deg,transparent,#c9a13b 30%,#f0d48a 50%,#c9a13b 70%,transparent)}
+.brandrule::after{content:'';position:absolute;left:50%;top:50%;width:8px;height:8px;transform:translate(-50%,-50%) rotate(45deg);background:linear-gradient(135deg,#14532d,#e8c15a);box-shadow:0 0 0 3px #0b2417,0 1px 5px rgba(0,0,0,.5);border-radius:1px}
+.uploadsline{text-align:right;font-size:13px;color:#cdbd8f;padding-top:8px}
+@media (max-width:480px){
+body{padding:10px 8px 32px}
+.brand{gap:12px;padding:20px 8px 10px}
+.babywrap{width:92px;height:92px;padding:3px}
+.brandname{font-size:35px;letter-spacing:.5px}
+.brandrule{margin-top:5px}
+h1{font-size:24px}
+.headline{font-size:16px}
+.card{padding:12px;margin:12px 0}
+button,.dlbtn{padding:12px 14px;font-size:15px;min-height:44px}
+.btns{gap:7px}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+<div class="brand"><span class="babywrap"><img class="babyimg" src="baby.png" alt="Cute baby mascot"></span><div class="brandtext"><div class="brandname">Muhammad Abubaker Hamza</div><div class="brandrule"></div></div></div>
+<div class="uploadsline">These posts are only uploaded on the Wildlife Hunt Facebook page</div>
+<header>
+<h1>Wildlife Hunt Posts</h1>
+<div><span class="pill" id="progress"></span></div>
+</header>
+<div id="list"></div>
+<div id="donewrap" style="display:none"><h2 class="sec">Completed</h2><div id="donelist"></div></div>
+<footer>Powered by Muhammad Abubaker Hamza</footer>
+</div>
+<div id="toast"></div>
+<script>
+/* Daily rolling replacement: replace this POSTS array with the new batch of 8
+   (ids W-001, W-002, ... continuing the sequence, file post-01.png .. post-08.png,
+   uploaded badge = true publish date/time PKT) and replace the post PNG files.
+   Nothing else in this file needs to change. */
+const POSTS = [{"id": "W-001", "uploaded": "26 Dec 2026, 8:45 am PKT", "headline": "WHO REACHES 96 KM/H FIRST, CHEETAH OR SPORTS CAR", "caption": "A cheetah explodes from a standstill to about 96 km/h in roughly 3 seconds.\nA Toyota GR86 sports car needs about 6.1 seconds to reach the same speed.\nNature built the faster launch. Which one would you bet on in a drag race?", "title": "Cheetah Beats Sports Car To 96 KM/H #Cheetah #Wildlife #FastestAnimal", "file": "post-01.png"}];
+const KEY = 'wildlife-hunt-posts-site-v1';
+let state = {done:{}, counts:{}, deleted:{}};
+try{ const s = localStorage.getItem(KEY); if(s){ state = Object.assign(state, JSON.parse(s)); } }catch(e){}
+if(!state.done) state.done = {};
+if(!state.counts) state.counts = {};
+if(!state.deleted) state.deleted = {};
+function save(){ try{ localStorage.setItem(KEY, JSON.stringify(state)); }catch(e){} }
+function toast(msg){ const t=document.getElementById('toast'); t.textContent=msg; t.style.display='block'; setTimeout(()=>{t.style.display='none';},1600); }
+function copyText(text, btn, doneLabel){
+  function ok(){ if(btn){ const o=btn.getAttribute('data-label')||btn.textContent; btn.textContent=doneLabel; setTimeout(()=>{btn.textContent=o;},1500);} toast('Copied'); }
+  if(navigator.clipboard && navigator.clipboard.writeText){ navigator.clipboard.writeText(text).then(ok).catch(()=>{ fallback(); }); } else { fallback(); }
+  function fallback(){ const ta=document.createElement('textarea'); ta.value=text; ta.style.position='fixed'; ta.style.opacity='0'; document.body.appendChild(ta); ta.select(); try{ document.execCommand('copy'); ok(); }catch(e){ toast('Copy failed'); } document.body.removeChild(ta); }
+}
+function esc(s){ return s.replace(/&/g,'&amp;').replace(/</g,'&lt;'); }
+function render(){
+  const list=document.getElementById('list'), dl=document.getElementById('donelist');
+  list.innerHTML=''; dl.innerHTML='';
+  let doneCount=0, total=0;
+  POSTS.forEach(p=>{
+    if(state.deleted[p.id]) return;
+    total++;
+    const isDone = !!state.done[p.id];
+    if(isDone) doneCount++;
+    const card=document.createElement('div'); card.className='card';
+    const cnt = state.counts[p.id]||0;
+    card.innerHTML =
+      '<div class="pid">'+p.id+(p.uploaded?'<span class="upbadge">Uploaded: '+p.uploaded+'</span>':'')+(isDone?'<span class="donebadge">Completed</span>':'')+'</div>'+
+      '<div class="headline">'+esc(p.headline)+'</div>'+
+      '<div class="fbtitle">'+esc(p.title)+'</div>'+
+      '<div class="btns">'+
+      '<a class="dlbtn" href="'+p.file+'" download="'+p.file+'">Download Photo</a>'+
+      '<button data-a="ct">Copy Title</button>'+
+      '<button data-a="cc">Copy Caption'+(cnt?' ('+cnt+')':'')+'</button>'+
+      '<button data-a="sc">Show Caption</button>'+
+      (isDone?'<button data-a="undo">Undo</button>':'<button data-a="done">Complete</button>')+
+      '<button data-a="del">Delete</button>'+
+      '</div>'+
+      '<div class="caption">'+esc(p.caption)+'</div>';
+    card.querySelectorAll('button').forEach(b=>{
+      b.setAttribute('data-label', b.textContent);
+      b.addEventListener('click', ()=>{
+        const a=b.getAttribute('data-a');
+        if(a==='ct'){ copyText(p.title, b, 'Title Copied'); }
+        if(a==='cc'){ state.counts[p.id]=(state.counts[p.id]||0)+1; save(); copyText(p.caption, b, 'Caption Copied'); render(); }
+        if(a==='sc'){ const c=card.querySelector('.caption'); c.classList.toggle('open'); b.textContent=c.classList.contains('open')?'Hide Caption':'Show Caption'; }
+        if(a==='done'){
+          if(b.classList.contains('armed')){ state.done[p.id]=1; save(); render(); }
+          else { b.classList.add('armed'); b.textContent='Confirm Complete'; setTimeout(()=>{ if(document.body.contains(b)){ b.classList.remove('armed'); b.textContent='Complete'; } },2600); }
+        }
+        if(a==='undo'){ delete state.done[p.id]; save(); render(); }
+        if(a==='del'){
+          if(b.classList.contains('armed')){ state.deleted[p.id]=1; delete state.done[p.id]; save(); render(); toast('Post deleted'); }
+          else { b.classList.add('armed'); b.textContent='Confirm Delete'; setTimeout(()=>{ if(document.body.contains(b)){ b.classList.remove('armed'); b.textContent='Delete'; } },2600); }
+        }
+      });
+    });
+    (isDone?dl:list).appendChild(card);
+  });
+  document.getElementById('donewrap').style.display = doneCount? 'block':'none';
+  document.getElementById('progress').textContent = doneCount+' of '+total+' posted';
+}
+render();
+</script>
+</body>
+</html>
